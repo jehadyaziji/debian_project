@@ -7,7 +7,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
-<h1>Product Management</h1>
+<h1>Product Management 2</h1>
 <a href="create.php">Add Product</a>
 <table border="1" cellpadding="10">
     <tr>
