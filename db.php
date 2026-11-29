@@ -26,4 +26,3 @@ try {
     error_log($e->getMessage());
     exit('Database connection failed.');
 }
-echo $pdo->query("SELECT DATABASE()")->fetchColumn();
