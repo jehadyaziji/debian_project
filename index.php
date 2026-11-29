@@ -1,13 +1,27 @@
 <?php
+require 'db.php';
 
-require_once 'db.php';
+$search = trim($_GET['search'] ?? '');
 
-$stmt = $pdo->query("SELECT * FROM products");
+$stmt = $pdo->prepare(
+    "SELECT * FROM products WHERE name LIKE :search"
+);
+
+$stmt->execute([
+    'search' => '%' . $search . '%'
+]);
+
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
 ?>
 
 <h1>Product Management 2</h1>
+<form method="GET" action="index.php">
+    <input type="text"
+       name="search"
+       placeholder="Search products..."
+       value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>">
+    <button type="submit">Search</button>
+</form>
 <a href="create.php">Add Product</a>
 <table border="1" cellpadding="10">
     <tr>
